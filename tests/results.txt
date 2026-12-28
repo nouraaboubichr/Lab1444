@@ -1,0 +1,52 @@
+$ ./scripts/run.sh
+Démarrage de l'application Spring Boot...
+Application démarrée avec succès (PID : 20).
+Disponible : http://127.0.0.1:8085
+Logs : /workspace/scratch/972727186c21/TP14-SpringBash/logs/app.log
+
+$ ./scripts/healthcheck.sh
+{"status":"UP"}
+
+$ ./scripts/run.sh (contrôle anti-doublon)
+Application déjà démarrée (PID : 20).
+
+$ ./scripts/logs.sh | tail -n 8
+2026-12-28T13:44:43.864Z  INFO 20 --- [springbash] [           main] m.ens.springbash.SpringBashApplication   : Started SpringBashApplication in 7.792 seconds (process running for 8.499)
+Hibernate: insert into deployment_event (message,started_at,id) values (?,?,default)
+Dec 28, 2026 1:44:44 PM org.apache.catalina.core.ApplicationContext log
+INFO: Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28T13:44:44.715Z  INFO 20 --- [springbash] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28T13:44:44.716Z  INFO 20 --- [springbash] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+Hibernate: select de1_0.id,de1_0.message,de1_0.started_at from deployment_event de1_0
+Hibernate: select count(*) from deployment_event de1_0
+
+$ ./scripts/deploy.sh --prebuilt
+Déploiement du JAR précompilé (sans build Maven).
+Déploiement de la nouvelle version...
+Arrêt de l'application Spring Boot (PID : 20)...
+Processus 20 arrêté avec succès.
+Démarrage de l'application Spring Boot...
+Application démarrée avec succès (PID : 257).
+Disponible : http://127.0.0.1:8085
+Logs : /workspace/scratch/972727186c21/TP14-SpringBash/logs/deploy.log
+Nouvelle version déployée ; healthcheck UP.
+
+$ ./scripts/healthcheck.sh
+{"status":"UP"}
+
+$ ./scripts/archive-logs.sh
+Archive créée : /workspace/scratch/972727186c21/TP14-SpringBash/archives/logs_20261228_134459.tar.gz
+
+$ tar -tzf archives/logs_20261228_134459.tar.gz
+logs/app.log
+logs/deploy.log
+
+$ ./scripts/stop.sh
+Arrêt de l'application Spring Boot (PID : 257)...
+Processus 257 arrêté avec succès.
+
+$ ./scripts/healthcheck.sh (service arrêté)
+curl: (7) Failed to connect to 127.0.0.1 port 8085 after 0 ms: Could not connect to server
+Service indisponible.
+
+Tests réussis : démarrage JAR, PID, absence de doublon, H2, Actuator, logs, déploiement, archivage et arrêt.
