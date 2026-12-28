@@ -32,3 +32,4 @@ Les données H2 sont en mémoire et disparaissent à l'arrêt. Le script vérifi
 
 ## Test local reproductible
 Lancer `./tests/smoke.sh` lorsque le port 8085 est libre. Les sorties de la validation locale sont dans tests/results.txt.
+<img width="687" height="229" alt="image" src="https://github.com/user-attachments/assets/be4e833b-a808-47b2-99b3-8cae25e3c55f" />
